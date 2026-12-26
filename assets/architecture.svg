@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560" role="img" aria-labelledby="title desc">
+<title id="title">Purdue-aligned industrial monitoring architecture</title>
+<desc id="desc">Enterprise IT, industrial DMZ, OT operations, supervisory control and field zones. Approved logs from OT operations and mirrored network traffic from supervisory control feed OT telemetry collection, which forwards monitoring data to OT SOC/SIEM. No control commands are shown.</desc>
+<defs>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#70cfcb"/></marker>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#708b99" opacity=".09"/></pattern>
+</defs>
+<rect width="1040" height="560" rx="10" fill="#0d1b28"/>
+<rect width="1040" height="560" rx="10" fill="url(#grid)"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="28" y="39" font-size="25" fill="#f1f5f5" font-weight="700">Industrial security monitoring architecture</text>
+<text x="28" y="63" font-size="15" fill="#b0c4cd">Illustrative Purdue-aligned zones and conduits · not a production design</text>
+<text x="28" y="96" font-size="13" font-weight="700" letter-spacing="1.4" fill="#79c9c8">INDUSTRIAL ZONES</text>
+<text x="686" y="96" font-size="13" font-weight="700" letter-spacing="1.4" fill="#79c9c8">SECURITY MONITORING</text>
+<rect x="28" y="109" width="514" height="58" rx="5" stroke="#42626e" fill="#172e3c"/>
+    <rect x="29" y="110" width="104" height="56" rx="4" fill="#203f4b"/>
+    <text x="81" y="143" fill="#94d8d4" text-anchor="middle" font-size="17" font-weight="700">L4 / L5</text>
+    <text x="147" y="133" font-size="18" font-weight="700" fill="#edf4f5">Enterprise IT</text>
+    <text x="147" y="154" font-size="14" fill="#bdd0d5">Business applications · corporate network</text><path d="M285 167v22" stroke="#b19a76" stroke-width="2" stroke-dasharray="3 3"/><rect x="278" y="174" width="14" height="8" rx="2" fill="#e4b66f"/><rect x="28" y="189" width="514" height="58" rx="5" stroke="#42626e" fill="#172e3c"/>
+    <rect x="29" y="190" width="104" height="56" rx="4" fill="#203f4b"/>
+    <text x="81" y="223" fill="#94d8d4" text-anchor="middle" font-size="17" font-weight="700">L3.5</text>
+    <text x="147" y="213" font-size="18" font-weight="700" fill="#edf4f5">Industrial DMZ</text>
+    <text x="147" y="234" font-size="14" fill="#bdd0d5">Brokered services · controlled exchange</text><path d="M285 247v22" stroke="#b19a76" stroke-width="2" stroke-dasharray="3 3"/><rect x="278" y="254" width="14" height="8" rx="2" fill="#e4b66f"/><rect x="28" y="269" width="514" height="58" rx="5" stroke="#42626e" fill="#172e3c"/>
+    <rect x="29" y="270" width="104" height="56" rx="4" fill="#203f4b"/>
+    <text x="81" y="303" fill="#94d8d4" text-anchor="middle" font-size="17" font-weight="700">L3</text>
+    <text x="147" y="293" font-size="18" font-weight="700" fill="#edf4f5">OT operations</text>
+    <text x="147" y="314" font-size="14" fill="#bdd0d5">Engineering workstations · OT servers · historian</text><path d="M285 327v22" stroke="#b19a76" stroke-width="2" stroke-dasharray="3 3"/><rect x="278" y="334" width="14" height="8" rx="2" fill="#e4b66f"/><rect x="28" y="349" width="514" height="58" rx="5" stroke="#42626e" fill="#172e3c"/>
+    <rect x="29" y="350" width="104" height="56" rx="4" fill="#203f4b"/>
+    <text x="81" y="383" fill="#94d8d4" text-anchor="middle" font-size="17" font-weight="700">L2</text>
+    <text x="147" y="373" font-size="18" font-weight="700" fill="#edf4f5">Supervisory control</text>
+    <text x="147" y="394" font-size="14" fill="#bdd0d5">SCADA / HMI · control network</text><path d="M285 407v22" stroke="#b19a76" stroke-width="2" stroke-dasharray="3 3"/><rect x="278" y="414" width="14" height="8" rx="2" fill="#e4b66f"/><rect x="28" y="429" width="514" height="58" rx="5" stroke="#42626e" fill="#172e3c"/>
+    <rect x="29" y="430" width="104" height="56" rx="4" fill="#203f4b"/>
+    <text x="81" y="463" fill="#94d8d4" text-anchor="middle" font-size="17" font-weight="700">L0 / L1</text>
+    <text x="147" y="453" font-size="18" font-weight="700" fill="#edf4f5">Basic control &amp; field</text>
+    <text x="147" y="474" font-size="14" fill="#bdd0d5">PLCs · controllers · sensors · actuators</text>
+<g fill="#152e39" stroke="#55858a" stroke-width="1.5">
+  <rect x="686" y="197" width="326" height="90" rx="5"/>
+  <rect x="686" y="342" width="326" height="96" rx="5"/>
+</g>
+<text x="703" y="222" fill="#ecf4f5" font-size="18" font-weight="700">OT telemetry collection</text>
+<text x="703" y="244" fill="#bfd1d4" font-size="15">Passive network visibility / IDS</text>
+<text x="703" y="264" fill="#bfd1d4" font-size="15">Approved logs · local aggregation</text>
+<path d="M542 297H600V232H681" fill="none" stroke="#70cfcb" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="550" y="224" fill="#a7ddda" font-size="12">LOGS</text>
+<path d="M542 377H639V259H681" fill="none" stroke="#70cfcb" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="550" y="350" width="81" height="19" rx="3" fill="#0d1b28"/>
+<text x="555" y="364" fill="#a7ddda" font-size="12">SPAN / TAP</text>
+<path d="M849 287V337" fill="none" stroke="#70cfcb" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="865" y="316" font-size="12" fill="#a7ddda">APPROVED</text><text x="865" y="330" font-size="12" fill="#a7ddda">CONDUIT</text>
+<text x="703" y="368" fill="#ecf4f5" font-size="18" font-weight="700">OT SOC / SIEM</text>
+<text x="703" y="391" fill="#bfd1d4" font-size="15">Asset context · correlation · triage</text>
+<text x="703" y="414" fill="#bfd1d4" font-size="15">Incident escalation &amp; response</text>
+<path d="M28 505H1012" stroke="#39505d"/>
+<path d="M30 526H61" stroke="#b19a76" stroke-width="2" stroke-dasharray="3 3"/><text x="70" y="531" font-size="14" fill="#c8d4da">Controlled inter-zone conduit</text>
+<path d="M350 526H381" stroke="#70cfcb" stroke-width="2" marker-end="url(#arrow)"/><text x="391" y="531" font-size="14" fill="#c8d4da">Monitoring data only; no control commands shown</text>
+</g>
+</svg>
