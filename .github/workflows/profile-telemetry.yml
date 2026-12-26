@@ -1,3 +1,4 @@
+
 name: Profile telemetry
 
 on:
@@ -6,8 +7,7 @@ on:
     - cron: "47 2 * * *"
   push:
     branches: [main]
-    paths:
-      - ".github/workflows/profile-telemetry.yml"
+    paths: [".github/workflows/profile-telemetry.yml"]
 
 permissions:
   contents: write
@@ -21,35 +21,52 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Generate profile metrics from the GitHub API
+      - name: Generate contribution chart
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_OWNER: ${{ github.repository_owner }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 - <<'PYTHON'
-          import datetime as dt
+          gh api graphql -f query='query($login:String!) { user(login:$login) { repositories(privacy:PUBLIC,ownerAffiliations:OWNER,first:1){totalCount} contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } } } } }' -f login="$PROFILE_OWNER" > profile.json
+          mkdir -p dist
+          python3 - <<'PY'
           import json
-          import math
-          import os
+          import datetime as dt
           from pathlib import Path
-          from urllib.request import Request, urlopen
-          from xml.sax.saxutils import escape
 
-          QUERY = """
-          query($login: String!) {
-            user(login: $login) {
-              repositories(privacy: PUBLIC, ownerAffiliations: OWNER, first: 1) { totalCount }
-              contributionsCollection {
-                contributionCalendar {
-                  totalContributions
-                  weeks { contributionDays { date contributionCount } }
-                }
-              }
-            }
-          }
-          """
-
-          def fetch():
-              body = json.dumps({"query": QUERY, "variables": {"login": os.environ["PROFILE_OWNER"]}}).encode()
-              req = Request("https://api.github.com/graphql", data=body, headers={
-                  "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
+          user = json.loads(Path("profile.json").read_text())["data"]["user"]
+          cal = user["contributionsCollection"]["contributionCalendar"]
+          counts = {d["date"]: d["contributionCount"] for w in cal["weeks"] for d in w["contributionDays"]}
+          today = dt.datetime.now(dt.timezone.utc).date()
+          days = [today - dt.timedelta(days=29-i) for i in range(30)]
+          vals = [counts.get(d.isoformat(), 0) for d in days]
+          step = max(1, (max(vals)+2)//3)
+          ceiling = step*3
+          svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="350" viewBox="0 0 1040 350"><rect width="1040" height="350" rx="10" fill="#0d1b28"/><g font-family="Arial,sans-serif"><text x="24" y="28" fill="#76cfce" font-size="18" font-weight="bold">GITHUB ACTIVITY</text>']
+          svg.append(f'<text x="1016" y="28" text-anchor="end" fill="#b9cdd1" font-size="13">Updated {today} UTC</text>')
+          metrics = [(cal["totalContributions"],"Contributions - past year"),(sum(vals),"Contributions - 30 days"),(sum(v>0 for v in vals),"Active days - 30 days"),(user["repositories"]["totalCount"],"Public repositories")]
+          for i,(v,label) in enumerate(metrics):
+              x = 24+i*250
+              svg.append(f'<rect x="{x}" y="42" width="242" height="82" rx="5" fill="#172e3c" stroke="#38535f"/><text x="{x+14}" y="80" font-size="30" fill="#edf4f5" font-weight="bold">{v:,}</text><text x="{x+14}" y="107" font-size="15" fill="#b9cdd1">{label}</text>')
+          svg.append('<text x="24" y="151" font-size="18" fill="#edf4f5" font-weight="bold">Daily contributions - last 30 days</text>')
+          for i in range(4):
+              y = 299-i*42
+              svg.append(f'<path d="M63 {y}H1010" stroke="#38535f"/><text x="53" y="{y+4}" text-anchor="end" fill="#b9cdd1" font-size="13">{step*i}</text>')
+          for i,v in enumerate(vals):
+              x = 68+i*31.5
+              h = max(2,126*v/ceiling)
+              color = "#76cfce" if v else "#4a6672"
+              svg.append(f'<rect x="{x}" y="{299-h}" width="21" height="{h}" rx="2" fill="{color}"><title>{days[i]}: {v} contributions</title></rect>')
+          for i in [0,7,14,21,29]:
+              svg.append(f'<text x="{78+i*31.5}" y="319" text-anchor="middle" fill="#b9cdd1" font-size="13">{days[i]:%d %b}</text>')
+          svg.append('<text x="24" y="338" font-size="12" fill="#a9c2c9">Source: GitHub contribution calendar available to this workflow</text></g></svg>')
+          Path("dist/telemetry.svg").write_text("".join(svg), encoding="utf-8")
+          PY
+      - name: Publish telemetry SVG
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: telemetry
+          build_dir: dist
+          keep_history: true
+          allow_empty_commit: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
