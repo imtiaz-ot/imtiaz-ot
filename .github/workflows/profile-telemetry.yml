@@ -1,0 +1,55 @@
+name: Profile telemetry
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 2 * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/profile-telemetry.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-telemetry
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Generate profile metrics from the GitHub API
+        env:
+          PROFILE_OWNER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYTHON'
+          import datetime as dt
+          import json
+          import math
+          import os
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from xml.sax.saxutils import escape
+
+          QUERY = """
+          query($login: String!) {
+            user(login: $login) {
+              repositories(privacy: PUBLIC, ownerAffiliations: OWNER, first: 1) { totalCount }
+              contributionsCollection {
+                contributionCalendar {
+                  totalContributions
+                  weeks { contributionDays { date contributionCount } }
+                }
+              }
+            }
+          }
+          """
+
+          def fetch():
+              body = json.dumps({"query": QUERY, "variables": {"login": os.environ["PROFILE_OWNER"]}}).encode()
+              req = Request("https://api.github.com/graphql", data=body, headers={
+                  "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
